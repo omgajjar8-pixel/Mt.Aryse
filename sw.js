@@ -1,8 +1,8 @@
-// Keeps the playback page working on the trail with no network.
+// One service worker for the whole site (landing, playback, prototype), so each works with no network after one visit.
 // Pages: network first (updates show up right away when online), cached copy when offline.
 // Other files: cache first.
-const CACHE = "mt-aryse-playback-v3";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
+const CACHE = "mt-aryse-v4";
+const FILES = ["./", "icon.svg", "playback/", "playback/manifest.webmanifest", "playback/icon.svg", "prototype/", "prototype/manifest.webmanifest", "prototype/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

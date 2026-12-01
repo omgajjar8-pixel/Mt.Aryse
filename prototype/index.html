@@ -32,7 +32,8 @@
   --surface: #FFFFFF;
   --ink: #15302A;
   --muted: #536B65;
-  --faint: #8A9C97;
+  --faint: #5E746E;
+  --control: #7A8E88;
   --line: #E0E7E3;
   --line-strong: #C9D5D0;
   --water: #21639A;
@@ -224,7 +225,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px var(--pad); margin: 0 calc(var(--pad) * -1); }
 .chips::-webkit-scrollbar { display: none; }
 .filter {
-  padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 700;
+  min-height: 44px; padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 700;
   background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap;
   transition: background .15s, color .15s;
 }
@@ -261,7 +262,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 }
 .choice:active { transform: scale(.99); }
 .choice[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--forest); background: var(--forest-tint); }
-.radio { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line-strong); flex-shrink: 0; transition: box-shadow .15s; }
+.radio { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--control); flex-shrink: 0; transition: box-shadow .15s; }
 [aria-checked="true"] > .radio { box-shadow: inset 0 0 0 7px var(--forest); }
 .check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .check-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
@@ -271,7 +272,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 .search {
   display: flex; align-items: center; gap: 10px;
   height: 52px; padding: 0 16px; border-radius: var(--r-md);
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--muted);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--control); color: var(--muted);
 }
 .search input { border: 0; outline: 0; background: none; flex: 1; font-size: 17px; min-width: 0; color: var(--ink); }
 .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; padding: 2px var(--pad) 4px; margin: 0 calc(var(--pad) * -1); }
@@ -312,6 +313,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 .callout.amber { background: var(--amber-tint); box-shadow: inset 0 0 0 1px var(--amber-line); }
 .daylist { position: relative; }
 .day { display: flex; gap: 14px; width: 100%; text-align: left; padding: 14px 16px; align-items: flex-start; }
+.day > .grow { min-width: 0; }
 .day .num {
   width: 32px; height: 32px; border-radius: 16px; flex-shrink: 0;
   background: var(--forest-tint); color: var(--forest); font-weight: 700; font-size: 15px;
@@ -344,7 +346,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 /* Checklist rows */
 .check {
   width: 28px; height: 28px; border-radius: 14px; flex-shrink: 0;
-  box-shadow: inset 0 0 0 2px var(--line-strong);
+  box-shadow: inset 0 0 0 2px var(--control);
   display: flex; align-items: center; justify-content: center; color: transparent;
   transition: background .15s, box-shadow .15s;
 }
@@ -392,7 +394,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 .layer-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .layer-chips::-webkit-scrollbar { display: none; }
 .layer {
-  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 999px;
   background: rgba(255, 255, 255, .94); box-shadow: 0 1px 3px rgba(21, 48, 42, .18); font-size: 14px; font-weight: 700; color: var(--muted);
 }
 .layer[aria-pressed="true"] { color: var(--ink); }
@@ -411,7 +413,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 
 /* Look */
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, .14); }
-.seg button { height: 40px; border-radius: 10px; font-weight: 700; font-size: 15px; color: #DDE9E4; }
+.seg button { height: 44px; border-radius: 10px; font-weight: 700; font-size: 15px; color: #DDE9E4; }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
 .seg.light { background: #E6ECE9; }
 .seg.light button { color: var(--muted); }
@@ -474,7 +476,7 @@ button.row:active, a.row:active { background: #F0F4F2; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .field input, .field textarea {
   border: 0; border-radius: var(--r-sm); padding: 14px 16px; font-size: 17px; font-weight: 400;
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); outline: 0;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--control); color: var(--ink); outline: 0;
 }
 .field input:focus, .field textarea:focus { box-shadow: inset 0 0 0 2px var(--forest); }
 .field textarea { min-height: 110px; resize: none; line-height: 1.45; }
@@ -501,12 +503,15 @@ button.row:active, a.row:active { background: #F0F4F2; }
 .grow { flex: 1; }
 .mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mt16 { margin-top: 16px; } .mt24 { margin-top: 24px; }
 .bottom-space { height: 28px; }
-.link-btn { color: var(--forest); font-weight: 700; font-size: 15px; padding: 8px 0; }
+.link-btn { color: var(--forest); font-weight: 700; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[tabindex="-1"]:focus { outline: none; }
 .sample-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--muted); background: #E9EEEB; padding: 2px 8px; border-radius: 6px; vertical-align: middle; }
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="announce" class="sr-only" aria-live="polite"></div>
 <script>// Sample content for the prototype. Facts are drafts to check with trek leaders.
 
 const TREKS = [
@@ -668,6 +673,22 @@ const DIY_ROLES = [
   { id: "nature", name: "Naturalist", job: "Names the peaks and birds, and tells the stories on the way." },
 ];
 
+// A finished trek, so testers can see what Memories looks like after a trek.
+const MEMORY = {
+  trek: "dayara", dates: "14 – 19 Oct 2026",
+  stats: [["6", "days"], ["21 km", "walked"], ["1,520 m", "climbed"], ["12,000 ft", "highest point"]],
+  days: [
+    { n: 1, title: "Raithal", note: "Reached by evening. Chai at the dhaba next to the school.", photos: 2 },
+    { n: 2, title: "Raithal → Gui", note: "Oak forest all the way. First view of Bandarpoonch from the clearing.", photos: 4 },
+    { n: 3, title: "Gui → Chilapada", note: "Rain in the afternoon. Tent up just in time.", photos: 1 },
+    { n: 4, title: "Dayara top and back", note: "Clear morning. Srikanth and Draupadi ka Danda right in front of us.", photos: 6 },
+    { n: 5, title: "Chilapada → Barsu", note: "Long walk down through the meadows.", photos: 3 },
+    { n: 6, title: "Drive to Dehradun", note: "", photos: 0 },
+  ],
+  peaks: ["Bandarpoonch", "Srikanth", "Draupadi ka Danda", "Jaonli", "Gangotri I"],
+  next: [["kedarkantha", "Your first summit, with snow. A natural next step after Dayara."], ["kuari", "Longer days and bigger views of Nanda Devi."]],
+};
+
 // Mt. Aryse prototype: a hash-routed single page app. No framework, no build step beyond inlining.
 
 /* ---------- helpers ---------- */
@@ -820,11 +841,16 @@ function toast(msg, ic = "check") {
 }
 
 let sheetCleanup = null;
+let sheetOpener = null;
 function sheet(html, mount) {
   closeSheet(true);
   const bd = document.createElement("div"); bd.className = "backdrop"; bd.dataset.act = "close-sheet";
   const sh = document.createElement("div"); sh.className = "sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
   sh.innerHTML = `<div class="grab" aria-hidden="true"></div><div class="sheet-body">${html}</div>`;
+  const heading = sh.querySelector("h2");
+  if (heading) { heading.id = "sheet-title"; sh.setAttribute("aria-labelledby", "sheet-title"); }
+  sh.tabIndex = -1;
+  sheetOpener = document.activeElement;
   $app.append(bd, sh);
   // Drag the handle down to close.
   let y0 = null;
@@ -832,8 +858,8 @@ function sheet(html, mount) {
   sh.addEventListener("touchmove", (e) => { if (y0 == null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) sh.style.transform = `translateY(${dy}px)`; }, { passive: true });
   sh.addEventListener("touchend", (e) => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (dy > 90) closeSheet(); else sh.style.transform = ""; });
   sheetCleanup = mount ? mount(sh) : null;
-  const first = sh.querySelector("input, textarea, button:not(.grab)");
-  if (first && first.tagName !== "BUTTON") setTimeout(() => first.focus(), 300);
+  const first = sh.querySelector("input, textarea");
+  setTimeout(() => (first || sh).focus({ preventScroll: true }), 300);
   return sh;
 }
 function closeSheet(instant) {
@@ -841,6 +867,8 @@ function closeSheet(instant) {
   if (!sh) return;
   if (typeof sheetCleanup === "function") sheetCleanup();
   sheetCleanup = null;
+  const opener = sheetOpener; sheetOpener = null;
+  if (opener && opener.isConnected && !instant) setTimeout(() => opener.focus({ preventScroll: true }), 230);
   if (instant) { sh.remove(); bd && bd.remove(); return; }
   sh.classList.add("closing"); bd && bd.classList.add("closing");
   setTimeout(() => { sh.remove(); bd && bd.remove(); }, 220);
@@ -850,7 +878,7 @@ function closeSheet(instant) {
 
 const ONBOARDING = ["install", "welcome", "experience", "location"];
 const TABS = ["explore", "mytreks", "tools", "me"];
-const DEPTH = { install: 0, welcome: 1, experience: 2, location: 3, explore: 5, mytreks: 5, tools: 5, me: 5, trek: 10, prepare: 11, trail: 20, "diy-start": 25, "diy-roles": 26, look: 12, ams: 30, sos: 30 };
+const DEPTH = { install: 0, welcome: 1, experience: 2, location: 3, explore: 5, mytreks: 5, tools: 5, me: 5, trek: 10, prepare: 11, memories: 11, trail: 20, "diy-start": 25, "diy-roles": 26, look: 12, ams: 30, sos: 30 };
 let stack = [];
 let current = null;
 let pendingReplace = false;
@@ -906,6 +934,10 @@ function render() {
   document.querySelector('meta[name="theme-color"]').setAttribute("content", theme);
   document.documentElement.style.background = theme;
   document.title = view.title ? `${view.title} · Mt. Aryse` : "Mt. Aryse";
+  if (!same) {
+    const live = document.getElementById("announce");
+    if (live) live.textContent = view.title || "Mt. Aryse";
+  }
 
   const sc = el.querySelector(".scroll");
   if (sc && (same || dir === "pop") && scrollMemory[r.key]) sc.scrollTop = scrollMemory[r.key];
@@ -1137,7 +1169,9 @@ VIEWS.mytreks = () => {
           <span class="hstack between gap12"><span class="stack gap4"><span class="name">${t.name}</span><span class="facts-line">${BRAHMATAL.dates} · starts in ${BRAHMATAL.startsIn} days</span></span>${ring(rd.pct, 64, 7)}</span>
           <span class="small muted">${rd.done} of ${rd.total} ready · ${icon("check", "sm")} works offline</span></span></button>`).join("")}</section>`
         : `<div class="empty"><div class="tile" style="width:64px;height:64px;border-radius:20px">${icon("download", "lg")}</div><h2 class="h2">No treks on your phone yet</h2><p class="muted">Download one before you leave the city, then everything works offline.</p><button class="btn primary mt8" data-go="explore" data-replace="1">Find a trek</button></div>`}
-      <section class="section"><h2 class="h2" style="margin-bottom:12px">Past treks</h2><div class="card pad16"><p class="muted">Your finished treks will show up here, with your route, photos and the peaks you saw.</p></div></section>
+      <section class="section"><h2 class="h2" style="margin-bottom:12px">Past treks</h2>
+        <button class="row card trek-row" data-go="memories"><span class="art">${art(trekById(MEMORY.trek), 120, 120)}</span><span class="grow"><span class="t">${trekById(MEMORY.trek).name}</span><span class="s">${MEMORY.dates}</span><span class="s">6 days · 19 photos <span class="sample-tag">sample</span></span></span><span class="chev">${icon("chev", "sm")}</span></button>
+      </section>
       <div class="bottom-space"></div></div>${tabbar("mytreks")}`,
   };
 };
@@ -1151,11 +1185,43 @@ VIEWS.prepare = (id = "brahmatal") => {
         <div class="card pad16 hstack gap16">${ring(rd.pct)}<div class="stack gap4"><span class="h3">${rd.pct === 100 ? "You're ready" : `${rd.total - rd.done} things left`}</span><span class="small muted">${BRAHMATAL.dates} · starts in ${BRAHMATAL.startsIn} days</span></div></div>
         <div class="list">${CHECKS.map((c) => {
           const on = c.auto || S.checks[c.id];
-          return `<button class="row" data-act="check-open" data-id="${c.id}" ${c.auto ? "disabled" : ""}><span class="check ${on ? "on" : ""}">${icon("check", "sm", 3)}</span><span class="grow"><span class="t">${c.title}</span><span class="s">${c.sub}</span></span>${c.auto ? "" : `<span class="chev">${icon("chev", "sm")}</span>`}</button>`;
+          return `<button class="row" data-act="check-open" data-id="${c.id}" ${c.auto ? "disabled" : ""}><span class="check ${on ? "on" : ""}">${icon("check", "sm", 3)}</span><span class="grow"><span class="t">${c.title}<span class="sr-only">, ${on ? "done" : "not done"}</span></span><span class="s">${c.sub}</span></span>${c.auto ? "" : `<span class="chev">${icon("chev", "sm")}</span>`}</button>`;
         }).join("")}</div>
         <button class="row card" data-go="trek/${t.id}"><span class="tile">${icon("day")}</span><span class="grow"><span class="t">Trek guide</span><span class="s">Day by day, permits, getting there</span></span><span class="chev">${icon("chev", "sm")}</span></button>
       </div><div class="bottom-space"></div></div>
       <div class="footer"><button class="btn amber block" data-act="start-trek">Start trek</button><p class="note">In the real app this appears when you reach ${t.base}.</p></div>`,
+  };
+};
+
+VIEWS.memories = () => {
+  const t = trekById(MEMORY.trek), M = MEMORY;
+  const photo = (seed) => `<span style="display:block;width:72px;height:72px;border-radius:12px;overflow:hidden;flex-shrink:0">${art(Object.assign({}, t, { art: Object.assign({}, t.art, { seed }) }), 72, 72)}</span>`;
+  return {
+    title: `Memories · ${t.name}`,
+    html: `${appbar("", { over: true, back: "mytreks", right: `<button class="icon-btn glass" data-act="share-card" aria-label="Share">${icon("share")}</button>` })}
+      <div class="scroll">
+        <div class="hero">${art(t, 400, 240)}</div>
+        <div class="pad stack gap10" style="padding-top:18px"><span class="eyebrow">${M.dates}</span>
+          <h1 class="display" style="font-size:34px">6 days. 21 km. Up to 12,000 ft.</h1><p class="lede" style="color:var(--ink)">That's yours now. ${t.name}, done.</p></div>
+        <section class="section"><div class="facts">${M.stats.map(([v, k]) => `<div><span class="k">${k}</span><span class="v">${v}</span></div>`).join("")}</div></section>
+        <section class="section"><h2 class="h2" style="margin-bottom:12px">Your route</h2>
+          <div class="card" style="overflow:hidden"><svg viewBox="0 0 360 200" role="img" aria-label="Your route over 6 days, from Raithal to Dayara top and down to Barsu" style="display:block;width:100%;height:auto">
+            <rect width="360" height="200" fill="#EEF2EA"/>
+            ${[60, 95, 130].map((r, i) => `<ellipse cx="250" cy="70" rx="${r * 1.3}" ry="${r * 0.7}" fill="none" stroke="#CDD6C3" stroke-width="${i === 2 ? 1.4 : 1}"/>`).join("")}
+            <path d="M40 170 C80 150 100 120 140 112 C180 104 200 80 245 62 C262 56 280 70 270 92 C258 118 220 140 200 160 C185 172 160 180 130 182" fill="none" stroke="#1E4D40" stroke-width="4" stroke-linecap="round"/>
+            ${[[40, 170, 1], [140, 112, 2], [200, 82, 3], [245, 62, 4], [220, 140, 5], [130, 182, 6]].map(([x, y, n]) => `<g><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#1E4D40" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#1E4D40">${n}</text></g>`).join("")}
+            <circle cx="245" cy="62" r="5" fill="#E8A33D"/>
+          </svg></div>
+          <p class="small muted mt8">Numbers show where each day ended. Your recorded track is saved as a GPX file you can export.</p>
+        </section>
+        <section class="section"><h2 class="h2" style="margin-bottom:12px">Day by day</h2>
+          <div class="list">${M.days.map((d) => `<div class="day" style="cursor:default"><span class="num">${d.n}</span><span class="grow stack gap6"><span class="h3">${d.title}</span>${d.note ? `<span style="font-size:15px">${d.note}</span>` : ""}${d.photos ? `<span class="hstack gap8" style="overflow-x:auto;scrollbar-width:none">${Array.from({ length: Math.min(d.photos, 4) }, (_, k) => photo(d.n * 7 + k)).join("")}${d.photos > 4 ? `<span class="small muted" style="flex-shrink:0">+${d.photos - 4}</span>` : ""}</span>` : ""}</span></div>`).join("")}</div>
+        </section>
+        <section class="section"><h2 class="h2" style="margin-bottom:12px">Peaks you saw</h2><div class="peaks">${M.peaks.map((p) => `<span class="peak-chip">${p}</span>`).join("")}</div></section>
+        <section class="section"><div class="card pad16 stack gap10"><h2 class="h3">Help the next trekkers</h2><p class="muted" style="font-size:15px">How was the water, the camps, the trail? A two-line note helps people going next week.</p><button class="btn secondary sm" style="align-self:flex-start" data-act="leave-tip">Leave a trail note</button></div></section>
+        <section class="section"><h2 class="h2" style="margin-bottom:12px">What next?</h2><div class="list">${M.next.map(([id, why]) => { const n = trekById(id); return `<button class="row trek-row" data-go="trek/${id}"><span class="art">${art(n, 120, 120)}</span><span class="grow"><span class="t">${n.name}</span><span class="s">${why}</span></span><span class="chev">${icon("chev", "sm")}</span></button>`; }).join("")}</div></section>
+        <div class="bottom-space"></div></div>
+      <div class="footer"><button class="btn primary block" data-act="share-card">${icon("share", "sm")}Share your trek</button></div>`,
   };
 };
 
@@ -1220,7 +1286,7 @@ function trailTips() {
 
 TRAIL.map = () => ({
   title: "Map", cls: "map-screen",
-  html: `<div class="map-wrap" id="map">${mapSvg()}
+  html: `<h1 class="sr-only">Map of today's route</h1><div class="map-wrap" id="map">${mapSvg()}
       <div class="map-top">
         <div class="hstack between"><span class="chip open" style="background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(21,48,42,.18)"><span class="dot"></span>Offline map · all good</span><button class="icon-btn glass" data-act="exit-trail" aria-label="Leave trek view">${icon("close")}</button></div>
         <div class="layer-chips" role="group" aria-label="Map layers">
@@ -1329,7 +1395,7 @@ function lookView(mode, standalone) {
   let body = "";
   if (mode === "peaks") {
     body = `<div style="position:relative;flex:1;display:flex;min-height:0"><div class="pano" id="pano">${panoSvg()}</div><div class="reticle"></div></div>
-      <div class="look-sheet"><div class="hstack between"><div class="stack"><span class="h2" id="peak-name">Trishul</span><span class="small muted" id="peak-meta">7,120 m · 23,360 ft · 26 km away</span></div><button class="btn secondary sm" data-act="save-photo">${icon("share", "sm")}Save</button></div>
+      <div class="look-sheet"><div class="hstack between"><div class="stack"><span class="h2" id="peak-name" aria-live="polite">Trishul</span><span class="small muted" id="peak-meta">7,120 m · 23,360 ft · 26 km away</span></div><button class="btn secondary sm" data-act="save-photo">${icon("share", "sm")}Save</button></div>
       <p class="small muted">Drag the view sideways. Does the line sit on the real ridge? If not, drag until it does.</p></div>`;
   } else if (mode === "birds") {
     body = `<div class="stack gap16" style="flex:1;align-items:center;justify-content:center;padding:20px" id="birds">
@@ -1344,7 +1410,7 @@ function lookView(mode, standalone) {
   }
   return {
     title: "Look", cls: "dark", theme: "#13302A",
-    html: `<div class="stack" style="flex:1;min-height:0;background:#13302A;position:relative">${head}${body}</div>${standalone ? "" : trailbar("look")}`,
+    html: `<h1 class="sr-only">Look: ${mode === "peaks" ? "peak names" : mode === "birds" ? "bird ID" : "around me"}</h1><div class="stack" style="flex:1;min-height:0;background:#13302A;position:relative">${head}${body}</div>${standalone ? "" : trailbar("look")}`,
     mount(el) {
       const pano = el.querySelector("#pano");
       if (pano) {
@@ -1550,7 +1616,7 @@ VIEWS.tools = () => ({
       <button class="row" data-go="ams"><span class="tile danger">${icon("heart")}</span><span class="grow"><span class="t">How am I feeling?</span><span class="s">1-minute altitude check</span></span><span class="chev">${icon("chev", "sm")}</span></button>
     </div></section>
     <section class="section"><div class="section-head"><h2 class="h2">Try with real GPS</h2></div><div class="list">
-      <a class="row" href="../" style="text-decoration:none"><span class="tile ok">${icon("locate")}</span><span class="grow"><span class="t">Trail playback</span><span class="s">Walk a practice loop where you are, or replay a trek</span></span><span class="chev">${icon("chev", "sm")}</span></a>
+      <a class="row" href="../playback/" style="text-decoration:none"><span class="tile ok">${icon("locate")}</span><span class="grow"><span class="t">Trail playback</span><span class="s">Walk a practice loop where you are, or replay a trek</span></span><span class="chev">${icon("chev", "sm")}</span></a>
     </div></section>
     <section class="section"><div class="section-head"><h2 class="h2">Coming soon</h2></div><div class="list">
       ${[["compass", "Compass and altitude"], ["record", "Record a walk for training"], ["file", "Open a GPX file"]].map(([ic, t]) => `<div class="row"><span class="tile" style="background:#ECEFEE;color:var(--faint)">${icon(ic)}</span><span class="grow"><span class="t" style="color:var(--muted)">${t}</span></span></div>`).join("")}
@@ -1725,6 +1791,24 @@ const ACTIONS = {
   },
   "sms-location"() { toast("Saved. It'll send as soon as there's any signal. (Test: nothing sent.)"); },
   feedback() { feedbackSheet(false); },
+  "share-card"() {
+    const t = trekById(MEMORY.trek);
+    sheet(`<h2 class="h2">Share your trek</h2>
+      <div style="border-radius:20px;overflow:hidden;background:var(--forest);color:#fff">${art(t, 400, 200)}<div style="padding:16px 18px 20px" class="stack gap6"><span class="eyebrow" style="color:#CFE3DA">${t.name} · ${MEMORY.dates}</span><span class="display" style="font-size:26px">6 days. 21 km.<br>Up to 12,000 ft.</span><span class="small" style="color:#CFE3DA">Mt. Aryse</span></div></div>
+      <p class="small muted">A picture for Instagram or WhatsApp. It shows effort, never speed.</p>
+      <button class="btn primary block" data-act="close-sheet-toast" data-msg="Saved to your photos.">Save image</button><button class="btn ghost block" data-act="export-gpx">Export GPX file</button>`);
+  },
+  "close-sheet-toast"(el) { closeSheet(); toast(el.dataset.msg); },
+  "export-gpx"() { closeSheet(); toast("GPX file saved. Opens in any map app."); },
+  "leave-tip"() {
+    sheet(`<h2 class="h2">Leave a trail note</h2><p class="muted">Shown on the ${trekById(MEMORY.trek).name} page with the date, so people know how fresh it is.</p>
+      <label class="field">Your note<textarea id="tip-txt" placeholder="Water at Gui is flowing well. Chilapada camp is muddy after rain."></textarea></label>
+      <button class="btn primary block" data-act="post-tip">Post note</button>`);
+  },
+  "post-tip"() {
+    if (!(document.getElementById("tip-txt").value || "").trim()) return toast("Write something first", "info");
+    closeSheet(); toast("Posted. Thanks for helping the next batch.");
+  },
   "change-exp"() {
     sheet(`<h2 class="h2">Your experience</h2><div class="stack gap10" role="radiogroup">${Object.entries(EXP_LABEL).map(([v, l]) => `<button class="choice" role="radio" aria-checked="${S.experience === v}" data-act="set-exp" data-v="${v}"><span class="radio"></span><span class="h3">${l}</span></button>`).join("")}</div>`);
   },
@@ -1763,11 +1847,12 @@ function packingSheet() {
   const all = PACKING.flatMap((g) => g.items);
   const count = () => all.filter((i) => S.packing[i]).length;
   sheet(`<div class="hstack between"><h2 class="h2">Packing list</h2><span class="small muted" id="pack-count">${count()} of ${all.length}</span></div><p class="muted">For Brahmatal in November.</p>
-    ${PACKING.map((g) => `<div class="stack gap8"><span class="eyebrow">${g.group}</span><div class="list">${g.items.map((i) => `<button class="row" data-item="${esc(i)}" style="min-height:54px"><span class="check ${S.packing[i] ? "on" : ""}">${icon("check", "sm", 3)}</span><span class="grow"><span class="t" style="font-weight:400">${i}</span></span></button>`).join("")}</div></div>`).join("")}
+    ${PACKING.map((g) => `<div class="stack gap8"><span class="eyebrow">${g.group}</span><div class="list">${g.items.map((i) => `<button class="row" data-item="${esc(i)}" role="checkbox" aria-checked="${!!S.packing[i]}" style="min-height:54px"><span class="check ${S.packing[i] ? "on" : ""}">${icon("check", "sm", 3)}</span><span class="grow"><span class="t" style="font-weight:400">${i}</span></span></button>`).join("")}</div></div>`).join("")}
     <button class="btn primary block" data-act="close-sheet">Done</button>`, (sh) => {
     sh.querySelectorAll("[data-item]").forEach((b) => b.addEventListener("click", () => {
       const i = b.dataset.item; S.packing[i] = !S.packing[i]; buzz();
       b.querySelector(".check").classList.toggle("on", S.packing[i]);
+      b.setAttribute("aria-checked", !!S.packing[i]);
       sh.querySelector("#pack-count").textContent = `${count()} of ${all.length}`;
       S.checks.packing = count() === all.length; save();
     }));
