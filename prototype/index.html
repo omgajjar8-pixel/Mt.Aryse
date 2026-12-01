@@ -2433,13 +2433,21 @@ function routeTiles(points) {
   return [...out];
 }
 
+// Writes straight into the service worker's tile cache (same key it uses), so the tiles are
+// kept even on a first visit, before the service worker has taken charge of the page.
 async function saveTiles(points, onProgress) {
   const list = routeTiles(points);
+  const cache = "caches" in window ? await caches.open("mt-aryse-tiles-v1").catch(() => null) : null;
   let done = 0, failed = 0, i = 0;
   const worker = async () => {
     while (i < list.length) {
-      const k = list[i++];
-      try { await fetch(TILE_URL.replace("{s}", "abc"[done % 3]).replace("{z}/{x}/{y}", k), { mode: "no-cors" }); } catch (e) { failed++; }
+      const k = list[i++], key = TILE_URL.replace("{s}", "a").replace("{z}/{x}/{y}", k);
+      try {
+        if (!(cache && (await cache.match(key)))) {
+          const res = await fetch(TILE_URL.replace("{s}", "abc"[done % 3]).replace("{z}/{x}/{y}", k), { mode: "no-cors" });
+          if (cache) await cache.put(key, res);
+        }
+      } catch (e) { failed++; }
       done++; onProgress(done, list.length);
     }
   };
